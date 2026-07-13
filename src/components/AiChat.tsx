@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { askBusinessQuestion } from '../utils/openaiApi';
+import { askBusinessQuestion } from '../utils/geminiApi';
 import { buildRAGContext, retrieveRelevantChunks } from '../utils/dataProcessing';
 
 export default function AiChat() {

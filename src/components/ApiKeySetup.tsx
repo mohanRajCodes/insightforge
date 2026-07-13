@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { initOpenAI, validateApiKey } from '../utils/openaiApi';
+import { initGemini, validateApiKey } from '../utils/geminiApi';
 
 export default function ApiKeySetup() {
     const { setApiKey, setIsApiKeyValid, setActiveTab, isApiKeyValid } = useAppStore();
@@ -10,7 +10,7 @@ export default function ApiKeySetup() {
 
     const handleSave = async () => {
         if (!inputKey.trim()) {
-            setStatus('Please enter your OpenAI API key.');
+            setStatus('Please enter your Gemini API key.');
             return;
         }
 
@@ -18,7 +18,7 @@ export default function ApiKeySetup() {
         setStatus('Validating API key...');
 
         try {
-            initOpenAI(inputKey.trim());
+            initGemini(inputKey.trim());
             const valid = await validateApiKey(inputKey.trim());
 
             if (valid) {
@@ -45,19 +45,19 @@ export default function ApiKeySetup() {
                         </svg>
                     </div>
                     <div>
-                        <h2 className="text-xl font-bold text-slate-800">Connect OpenAI</h2>
+                        <h2 className="text-xl font-bold text-slate-800">Connect Gemini</h2>
                         <p className="text-sm text-slate-500">Enter your API key to enable AI features</p>
                     </div>
                 </div>
 
                 <div className="space-y-4">
                     <div>
-                        <label className="block text-sm font-medium text-slate-700 mb-2">OpenAI API Key</label>
+                        <label className="block text-sm font-medium text-slate-700 mb-2">Gemini API Key</label>
                         <input
                             type="password"
                             value={inputKey}
                             onChange={(e) => setInputKey(e.target.value)}
-                            placeholder="sk-..."
+                            placeholder="AIza..."
                             className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/50 focus:border-violet-400 transition-all"
                             onKeyDown={(e) => e.key === 'Enter' && handleSave()}
                         />

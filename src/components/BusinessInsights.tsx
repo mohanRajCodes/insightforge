@@ -1,5 +1,5 @@
 import { useAppStore } from '../store/useAppStore';
-import { generateAutoInsights } from '../utils/openaiApi';
+import { generateAutoInsights } from '../utils/geminiApi';
 
 export default function BusinessInsights() {
     const {
